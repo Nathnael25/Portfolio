@@ -1,0 +1,180 @@
+:root {
+  --bg: #2a2a2e;
+  --text: #e0e0e0;
+  --text-muted: #888;
+  --accent: #a0a0ff;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Courier New", Courier, monospace;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  z-index: 100;
+}
+
+.logo span {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-controls a,
+.header-controls button {
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.menu-button {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.menu-button .dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--text);
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.menu-button.open .dot {
+  transform: scale(0.8);
+}
+
+.main-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s ease;
+  z-index: 99;
+}
+
+.main-menu.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.main-menu nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.main-menu nav a {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.main-menu .nav-index {
+  font-size: 1rem;
+  margin-right: 1rem;
+  color: var(--text-muted);
+}
+
+.menu-footer {
+  position: absolute;
+  bottom: 2rem;
+  display: flex;
+  gap: 2rem;
+}
+
+.menu-footer a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.content-shell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.hero-section h1 {
+  font-size: 2.5rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 1rem;
+}
+
+.hero-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 2rem auto;
+  border: 4px solid var(--accent);
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-section p {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.hero-links a {
+  margin: 0 1rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+  .hero-copy,
+  .hero-side,
+  .section-block {
+    padding: 1.1rem;
+  }
+
+  .hero-copy h1 {
+    max-width: 100%;
+  }
+
+  .contact-list {
+    display: grid;
+    gap: 0.35rem;
+  }
