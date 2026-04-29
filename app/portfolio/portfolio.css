@@ -14,9 +14,19 @@ html {
   scroll-behavior: smooth;
 }
 
+#home,
+#about,
+#services,
+#resume,
+#skills,
+#projects,
+#contact {
+  scroll-margin-top: 92px;
+}
+
 .portfolio-container {
   width: 1440px;
-  height: 9465px;
+  height: 7820px;
   position: relative;
   background: #131313;
   overflow: hidden;
@@ -129,6 +139,66 @@ html {
   text-decoration: none;
   cursor: pointer;
   z-index: 20;
+}
+
+.top-nav {
+  position: static;
+}
+
+@media (max-width: 1500px) and (min-width: 1201px) {
+  .top-nav {
+    position: absolute;
+    top: 40px;
+    left: 56px;
+    right: 56px;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1.8vw, 30px);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0 0 4px;
+  }
+
+  .top-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-item,
+  .nav-item.home,
+  .nav-item.about,
+  .nav-item.services,
+  .nav-item.resume,
+  .nav-item.skills,
+  .nav-item.projects,
+  .nav-item.contact {
+    position: static;
+    left: auto;
+    top: auto;
+    font-size: clamp(20px, 1.5vw, 24px);
+    flex-shrink: 0;
+  }
+
+  .hire-me-button {
+    display: none;
+  }
+
+  .hire-me-text {
+    position: static;
+    left: auto;
+    top: auto;
+    margin-left: auto;
+    padding: 9px 16px;
+    background: #ff014f;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 20px;
+    font-family: Inter;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
 }
 
 .section-anchor {
@@ -983,13 +1053,14 @@ html {
   width: 1440px;
   height: 150px;
   left: 0px;
-  top: 9308px;
+  top: 7600px;
   position: absolute;
   background:
     linear-gradient(90deg, rgba(255, 1, 79, 0.08) 0%, rgba(255, 1, 79, 0) 38%),
     linear-gradient(120deg, #212226 0%, #17181c 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.35);
+  overflow: visible;
 }
 
 .footer::before {
@@ -1004,7 +1075,7 @@ html {
 
 .footer-text {
   left: 64px;
-  top: 9348px;
+  top: 40px;
   position: absolute;
   justify-content: center;
   display: flex;
@@ -1026,45 +1097,44 @@ html {
   text-shadow: 0 0 16px rgba(255, 42, 113, 0.25);
 }
 
-.footer-nav-about,
-.footer-nav-services,
-.footer-nav-resume,
-.footer-nav-skills,
-.footer-nav-projects {
-  top: 9370px;
+.footer-contact {
+  top: 52px;
   position: absolute;
-  justify-content: center;
-  display: flex;
-  flex-direction: column;
+  right: 64px;
+  display: grid;
+  gap: 6px;
   color: rgba(255, 255, 255, 0.92);
-  font-size: 20px;
+  font-size: 18px;
   font-family: Inter;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.4px;
   word-wrap: break-word;
-  transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.footer-nav-about { left: 890px; }
-.footer-nav-services { left: 988px; }
-.footer-nav-resume { left: 1113px; }
-.footer-nav-skills { left: 1230px; }
-.footer-nav-projects { left: 1320px; }
+.footer-contact-title {
+  margin: 0 0 2px;
+  color: #ff2a71;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
 
-.footer-nav-about:hover,
-.footer-nav-services:hover,
-.footer-nav-resume:hover,
-.footer-nav-skills:hover,
-.footer-nav-projects:hover {
+.footer-contact-link {
+  color: rgba(255, 255, 255, 0.94);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-contact-link:hover {
   color: #ffffff;
-  transform: translateY(-2px);
 }
 
 .footer-icon-box {
   width: 118px;
   height: 118px;
-  left: 661px;
-  top: 9250px;
+  left: calc(50% - 59px);
+  top: -58px;
   position: absolute;
   background: linear-gradient(135deg, #ff014f 0%, #ff2b74 100%);
   border-radius: 16px;
@@ -1077,8 +1147,8 @@ html {
 .footer-icon {
   width: 62px;
   height: 62px;
-  left: 689px;
-  top: 9278px;
+  left: calc(50% - 31px);
+  top: -30px;
   position: absolute;
   overflow: hidden;
 }
@@ -1107,6 +1177,11 @@ html {
 .portfolio-container,
 .portfolio-container * {
   font-family: "Sora", "Segoe UI", sans-serif !important;
+}
+
+.portfolio-container,
+.portfolio-container * {
+  box-sizing: border-box;
 }
 
 .logo-name,
@@ -1349,5 +1424,408 @@ html {
     left: 32px;
     width: calc(100% - 64px);
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1200px) {
+  .portfolio-stage {
+    display: block;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  .portfolio-container {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px 14px 92px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow: visible;
+    overflow-x: clip;
+  }
+
+  .portfolio-container,
+  .portfolio-container * {
+    max-width: 100%;
+  }
+
+  .grid-line,
+  .talent-title,
+  .professional-skills-title,
+  .icon-placeholder,
+  .icon-placeholder-2,
+  .divider-1,
+  .latest-works-title,
+  .problem-solutions-title,
+  .explore-projects-title,
+  .footer-icon-box,
+  .footer-icon,
+  .footer-icon-part-1,
+  .footer-icon-part-2 {
+    display: none !important;
+  }
+
+  .nav-item {
+    position: static;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: #1d1d1f;
+    border: 1px solid #2f2f33;
+    white-space: nowrap;
+    align-self: auto;
+  }
+
+  .nav-item.home,
+  .nav-item.about,
+  .nav-item.services,
+  .nav-item.resume,
+  .nav-item.skills,
+  .nav-item.projects,
+  .nav-item.contact {
+    left: auto;
+    top: auto;
+  }
+
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px 0 12px;
+    margin: -4px 0 4px;
+    background: linear-gradient(180deg, rgba(19, 19, 19, 0.96) 0%, rgba(19, 19, 19, 0.82) 100%);
+    backdrop-filter: blur(6px);
+    border-top: 2px solid rgba(255, 1, 79, 0.9);
+  }
+
+  .top-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hire-me-button,
+  .hire-me-text {
+    position: static;
+    width: auto;
+    height: auto;
+    left: auto;
+    top: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+  }
+
+  .hire-me-button {
+    display: none;
+  }
+
+  .hire-me-text {
+    background: #ff014f;
+    color: #fff;
+    padding: 8px 14px;
+    font-weight: 600;
+    align-self: center;
+    margin-left: 6px;
+    flex-shrink: 0;
+  }
+
+  .hero-block,
+  .about-block,
+  .services-block,
+  .resume-modern,
+  .skills-modern,
+  .projects-modern,
+  .footer,
+  .footer-text,
+  .footer-contact,
+  .resume-title {
+    position: static;
+    left: auto;
+    top: auto;
+    width: 100%;
+  }
+
+  .hero-title {
+    font-size: clamp(34px, 11.5vw, 50px);
+    line-height: 1.04;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-title .hero-title-highlight {
+    display: block;
+    line-height: 1;
+  }
+
+  .hero-role {
+    font-size: 21px;
+  }
+
+  .hero-copy {
+    font-size: 17px;
+    line-height: 1.58;
+    max-width: 100%;
+  }
+
+  .hero-image-wrap {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(100%, 370px);
+    height: 470px;
+    margin: 4px auto 0;
+  }
+
+  .hero-image-glow {
+    inset: 16px;
+  }
+
+  .hero-image-frame {
+    width: 88%;
+    height: 300px;
+    left: 6%;
+    top: 150px;
+  }
+
+  .hero-image {
+    width: 88%;
+    height: 420px;
+    left: 6%;
+  }
+
+  .about-block,
+  .services-block {
+    min-height: 0;
+    padding: 20px 16px;
+    border-radius: 16px;
+    border-color: #303036;
+  }
+
+  .resume-modern,
+  .skills-modern,
+  .projects-modern {
+    border: 1px solid #27272d;
+    border-radius: 16px;
+    padding: 16px;
+    background: linear-gradient(180deg, rgba(22, 22, 22, 0.95) 0%, rgba(15, 15, 15, 0.95) 100%);
+  }
+
+  .about-title,
+  .services-title-main,
+  .resume-modern h3 {
+    font-size: 30px;
+    text-align: left;
+  }
+
+  .about-list {
+    font-size: 16px;
+    gap: 12px;
+    padding-left: 20px;
+  }
+
+  .about-list li,
+  .service-card h3,
+  .service-card p,
+  .resume-card h5,
+  .resume-card p,
+  .project-copy h3,
+  .project-copy p,
+  .project-small h4,
+  .project-small p,
+  .footer-text,
+  .footer-contact,
+  .footer-contact-link {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .services-grid,
+  .resume-modern-columns,
+  .project-featured,
+  .project-featured-alt,
+  .project-grid-small {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card h3 {
+    font-size: 21px;
+  }
+
+  .service-card p,
+  .resume-card p,
+  .project-copy p,
+  .project-small p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .resume-modern h3 {
+    margin-bottom: 14px;
+  }
+
+  .resume-modern-column h4 {
+    font-size: 18px;
+  }
+
+  .resume-card h5 {
+    font-size: 20px;
+  }
+
+  .skills-modern {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .skill-tile {
+    min-height: 124px;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .skill-tile span {
+    font-size: 16px;
+  }
+
+  .skill-tile img,
+  .skill-badge {
+    width: 44px;
+    height: 44px;
+  }
+
+  .skill-badge {
+    font-size: 16px !important;
+  }
+
+  .project-featured {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .project-copy h3,
+  .project-small h4 {
+    font-size: 24px;
+  }
+
+  .project-gallery {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .project-gallery img,
+  .project-gallery img:first-child {
+    grid-row: auto;
+    height: 180px;
+  }
+
+  .project-gallery img {
+    width: 100%;
+  }
+
+  .footer {
+    height: auto;
+    min-height: 120px;
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 8px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .footer-text,
+  .footer-contact,
+  .footer-contact-link {
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+    font-size: 14px;
+  }
+
+  .footer-text {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .footer-contact {
+    display: grid;
+    gap: 5px;
+    width: 100%;
+    margin-top: 2px;
+  }
+
+  .footer-contact-title {
+    margin: 0 0 4px;
+    font-size: 13px;
+  }
+
+  .footer-contact-link {
+    display: block;
+    width: 100%;
+  }
+
+  .back-to-top {
+    width: 44px;
+    height: 44px;
+    right: 12px;
+    bottom: 12px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 520px) {
+  .portfolio-container {
+    gap: 18px;
+    padding: 12px 10px 84px;
+  }
+
+  .hero-title {
+    font-size: clamp(29px, 11.2vw, 41px);
+  }
+
+  .hero-copy {
+    font-size: 16px;
+  }
+
+  .about-list,
+  .service-card p,
+  .resume-card p,
+  .project-copy p,
+  .project-small p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .top-nav {
+    gap: 6px;
+    padding: 8px 0 10px;
+  }
+
+  .nav-item,
+  .hire-me-text {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .about-title,
+  .services-title-main,
+  .resume-modern h3 {
+    font-size: 24px;
+  }
+
+  .skills-modern {
+    grid-template-columns: 1fr;
   }
 }

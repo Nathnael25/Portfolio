@@ -12,14 +12,6 @@ const PortfolioPage = () => {
   return (
     <div className="portfolio-stage">
       <div id="top" className="portfolio-container">
-      <div id="home" className="section-anchor" aria-hidden="true"></div>
-      <div id="about" className="section-anchor" style={{ top: "960px" }} aria-hidden="true"></div>
-      <div id="services" className="section-anchor" style={{ top: "1760px" }} aria-hidden="true"></div>
-      <div id="resume" className="section-anchor" style={{ top: "2810px" }} aria-hidden="true"></div>
-      <div id="skills" className="section-anchor" style={{ top: "4470px" }} aria-hidden="true"></div>
-      <div id="projects" className="section-anchor" style={{ top: "5495px" }} aria-hidden="true"></div>
-      <div id="contact" className="section-anchor" style={{ top: "8490px" }} aria-hidden="true"></div>
-
       <div className="grid-line grid-line-1"></div>
       <div className="grid-line grid-line-2"></div>
       <div className="grid-line grid-line-3"></div>
@@ -34,20 +26,19 @@ const PortfolioPage = () => {
       <div className="professional-skills-title">professional skills</div>
       <div className="icon-placeholder"></div>
 
-      <a className="nav-item home" href="#home">Home</a>
-      <a className="nav-item about" href="#about">About</a>
-      <a className="nav-item services" href="#services">Services</a>
-      <a className="nav-item resume" href="#resume">Resume</a>
-      <a className="nav-item skills" href="#skills">Skills</a>
-      <a className="nav-item projects" href="#projects">Projects</a>
-      <a className="nav-item contact" href="#contact">Contact</a>
+      <nav className="top-nav" aria-label="Primary sections">
+        <a className="nav-item home" href="#home">Home</a>
+        <a className="nav-item about" href="#about">About</a>
+        <a className="nav-item services" href="#services">Services</a>
+        <a className="nav-item resume" href="#resume">Resume</a>
+        <a className="nav-item skills" href="#skills">Skills</a>
+        <a className="nav-item projects" href="#projects">Projects</a>
+        <a className="nav-item contact" href="#contact">Contact</a>
+        <div className="hire-me-button"></div>
+        <div className="hire-me-text">Hire Me</div>
+      </nav>
 
-
-
-      <div className="hire-me-button"></div>
-      <div className="hire-me-text">Hire Me</div>
-
-      <section className="hero-block" aria-labelledby="hero-title">
+      <section id="home" className="hero-block" aria-labelledby="hero-title">
         <p className="hero-greeting">HELLO, MY NAME IS</p>
         <h1 id="hero-title" className="hero-title">
           <span className="hero-title-highlight">Nathnael</span> Kebede
@@ -64,7 +55,7 @@ const PortfolioPage = () => {
         <img className="hero-image" src="/nathnael-profile.jpg" alt="Nathnael Kebede profile" />
       </div>
 
-      <section className="about-block" aria-labelledby="about-title">
+      <section id="about" className="about-block" aria-labelledby="about-title">
         <p className="about-kicker">About Me</p>
         <h2 id="about-title" className="about-title">
           Career Highlights
@@ -89,7 +80,7 @@ const PortfolioPage = () => {
         </ul>
       </section>
 
-      <section className="services-block" aria-labelledby="services-title">
+      <section id="services" className="services-block" aria-labelledby="services-title">
         <p className="services-kicker">What I Do</p>
         <h2 id="services-title" className="services-title-main">Services From My Career</h2>
         <div className="services-grid">
@@ -132,7 +123,7 @@ const PortfolioPage = () => {
 
       <div className="icon-placeholder-2"></div>
 
-      <section className="resume-modern" aria-labelledby="resume-modern-title">
+      <section id="resume" className="resume-modern" aria-labelledby="resume-modern-title">
         <h3 id="resume-modern-title">My Resume</h3>
         <div className="resume-modern-columns">
           <div className="resume-modern-column">
@@ -264,7 +255,7 @@ const PortfolioPage = () => {
       <div className="line-8"></div>
       <div className="line-9"></div>
 
-      <section className="skills-modern" aria-label="Professional skills">
+      <section id="skills" className="skills-modern" aria-label="Professional skills">
         <article className="skill-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" /><span>JavaScript</span></article>
         <article className="skill-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" /><span>TypeScript</span></article>
         <article className="skill-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" /><span>Python</span></article>
@@ -287,7 +278,7 @@ const PortfolioPage = () => {
         <article className="skill-tile"><span className="skill-badge">ET</span><span>ET Switch</span></article>
       </section>
 
-      <section className="projects-modern" aria-label="Latest projects">
+      <section id="projects" className="projects-modern" aria-label="Latest projects">
         <article className="project-featured">
           <div className="project-copy">
             <p className="project-kind">Featured Project</p>
@@ -363,22 +354,27 @@ const PortfolioPage = () => {
         <div className="icon-arrow"></div>
       </div>
 
-      <div className="footer"></div>
-      <div className="footer-text">
-        <span>Copyright @2026, </span>
-        <span className="footer-highlight">Nathnael Kebede.</span>
-        <span> All Rights Reserved</span>
-      </div>
-      <div className="footer-nav-about">About</div>
-      <div className="footer-nav-services">Services</div>
-      <div className="footer-nav-resume">Resume</div>
-      <div className="footer-nav-skills">Skills</div>
-      <div className="footer-nav-projects">Projects</div>
+      <div id="contact" className="footer">
+        <div className="footer-text">
+          <span>Copyright @2026, </span>
+          <span className="footer-highlight">Nathnael Kebede.</span>
+          <span> All Rights Reserved</span>
+        </div>
+        <div className="footer-contact" aria-label="Contact details">
+          <p className="footer-contact-title">Find Me</p>
+          <a className="footer-contact-link" href="mailto:nathaniel.kebede32@gmail.com">
+            nathaniel.kebede32@gmail.com
+          </a>
+          <a className="footer-contact-link" href="tel:+251905986890">
+            +251-905-986-890
+          </a>
+        </div>
 
-      <div className="footer-icon-box"></div>
-      <div className="footer-icon">
-        <div className="footer-icon-part-1"></div>
-        <div className="footer-icon-part-2"></div>
+        <div className="footer-icon-box"></div>
+        <div className="footer-icon">
+          <div className="footer-icon-part-1"></div>
+          <div className="footer-icon-part-2"></div>
+        </div>
       </div>
 
       <a className="back-to-top" href="#top" aria-label="Back to top">
